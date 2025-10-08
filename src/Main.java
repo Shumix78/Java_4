@@ -5,14 +5,16 @@ import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args)  throws CloneNotSupportedException{
-
+        System.out.println("7:декілька екземплярів класу:");
         Employee worker1 = new Employee("Олена Мороз", 95000.0, Position.HR, 1980);
         Employee worker2 = new Employee("Петро Семенюк", 40000.0, Position.TESTER, 1960);
         Employee worker3 = new Employee("Іван Коваленко", 70000.0, Position.DEVELOPER, 1995);
         Manager manager1 = new Manager("Світлана Петренко", 120000.0, 1985);
 
         List<Employee> employees = new ArrayList<>(Arrays.asList(worker1, worker2, worker3));
-
+        for (Employee worker : employees) {
+            worker.printBaseInfo();
+        }
         System.out.println("5, 6: Анонімний клас та статичний метод");
         AbstractWorker anonymousWorker = new AbstractWorker("анонім", 1000.0, 2000) {
             @Override

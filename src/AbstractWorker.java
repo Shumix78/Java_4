@@ -16,7 +16,7 @@ abstract class AbstractWorker {
     public abstract int calculateAge(int birthYear);
 
     public void printBaseInfo() {
-        System.out.printf("BaseInfo: ID=%d, Ім'я=%s, Зарплата_Міс=%.2f, Рік_нар=%d\n",
+        System.out.printf("BaseInfo: ID=%d, Ім'я=%s, Зп=%.2f, дата народження=%d\n",
                 this.id, this.name, this.monthlySalary, this.birthYear);
     }
 
