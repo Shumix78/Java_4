@@ -1,64 +1,47 @@
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Main {
-    public static void main(String[] args) {
-        System.out.println("------- 7: динамічна диспетчеризація та створення екземплярів ");
+    public static void main(String[] args)  throws CloneNotSupportedException{
 
-        AbstractWorker worker1 = new Employee("Іван Коваленко", 70000, Position.DEVELOPER, 1995);
-        IWorker worker2 = new Employee("Олена Мороз", 95000, Position.MANAGER, 1980);
-        Employee worker3 = new Employee("Петро Семенюк", 40000, Position.TESTER, 1960); // 1960 - невірний рік
-        Employee worker4 = new Employee("Іван Коваленко", 70000, Position.DEVELOPER, 1995);
+        Employee worker1 = new Employee("Олена Мороз", 95000.0, Position.HR, 1980);
+        Employee worker2 = new Employee("Петро Семенюк", 40000.0, Position.TESTER, 1960);
+        Employee worker3 = new Employee("Іван Коваленко", 70000.0, Position.DEVELOPER, 1995);
+        Manager manager1 = new Manager("Світлана Петренко", 120000.0, 1985);
 
-        System.out.println("\n------Завдання 5, 6: Анонімний клас та статичний метод");
-        AbstractWorker anonymousWorker = new AbstractWorker("Анонімний помічник", 15000.0) {
+        List<Employee> employees = new ArrayList<>(Arrays.asList(worker1, worker2, worker3));
+
+        System.out.println("5, 6: Анонімний клас та статичний метод");
+        AbstractWorker anonymousWorker = new AbstractWorker("анонім", 1000.0, 2000) {
             @Override
             public int calculateAge(int birthYear) {
-                return 40;
-            }
-            //метод анонімного класу для виклику лічильника
-            public void displayCount() {
-                System.out.println("-> Загальна кількість створених об'єктів (AbstractWorker/Employee): " + AbstractWorker.getInstanceCount());
-                this.printBaseInfo();
+                return 0;
             }
         };
 
-    //виклик анонімного класу
-        System.out.println("-> Кількість об'єктів (викликано зі статичного методу): " + AbstractWorker.getInstanceCount());
-        interface IAnonAction {
-            void displayCount();
-        }
+        System.out.println("\n8, 9: Виведення інформації (toString) та Manager");
+        System.out.println("1. "+ worker1);
+        System.out.println("2. " +worker2);
+        System.out.println("3. "+ worker3);
+        System.out.println("4. " + manager1);
 
-        System.out.println("\n------8: Виведення інформації (toString())");
-        System.out.println("1. " + worker1);
-        System.out.println("2. " + worker2);
-        System.out.println("3. " + worker3);
-        System.out.println("4. " + worker4);
+        System.out.println("\n10: Сортування (Comparable)");
+        Collections.sort(employees); //сорт по зменшенню зп
 
-        System.out.println("\n------- 9: порівняння об'єктів (equals())");
-        boolean eq1_4 = worker1.equals(worker4);
-        System.out.println("Порівняння worker1 та worker4 (Іван == Іван): " + eq1_4);
-        boolean eq2_3 = worker2.equals(worker3); // Очікується: false (різні люди)
-        System.out.println("Порівняння worker2 та worker3 (Олена == Петро): " + eq2_3);
-
-        System.out.println("\n------- 10: enum отримання списку елементів");
-        System.out.println("Список всіх можливих посад (Enum): " + Arrays.toString(Position.values()));
-        System.out.println("Титул посади 'MANAGER': " + Position.MANAGER.getTitle());
-
-        System.out.println("\n---------12: порівняння об'єктів (compareTo()) та сортування");
-        Employee[] employees = { (Employee) worker1, (Employee) worker2, worker3 };
-
-        Arrays.sort(employees);
         System.out.println("Працівники після сортування (за річною зарплатою):");
         for (Employee e : employees) {
-            System.out.printf(" - %s (Річна зарплата: %.2f)\n", e.getName(), e.calculateAnnualSalary());
+            System.out.printf("- %s (Річна зарплата: %.2f)\n", e.getName(), e.calculateAnnualSalary());
         }
 
-        System.out.println("\n------11:клонування об'єктів");
+        System.out.println("\n11: Клонування об'єктів (Cloneable/equals/hashCode)");
         Employee original = worker3;
         Employee cloned = original.clone();
 
         System.out.println("Оригінал: " + original);
-        System.out.println("Клон:     " + cloned);
+        System.out.println("Клон: " + cloned);
+
         System.out.println("Оригінал == Клон (посилання): " + (original == cloned));
         System.out.println("Оригінал.equals(Клон) (вміст): " + original.equals(cloned));
     }
